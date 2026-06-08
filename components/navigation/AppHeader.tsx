@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/Text';
-import { darkText, palette } from '@/constants/theme';
+import { brandGradient, darkText, palette } from '@/constants/theme';
 
 import { DrawerMenuButton } from '@/components/navigation/DrawerMenuButton';
 import { HomeMenuButton } from '@/components/navigation/HomeMenuButton';
@@ -30,7 +30,7 @@ export function AppHeader({
 
   return (
     <LinearGradient
-      colors={[palette.primary, palette.primaryDark]}
+      colors={[...brandGradient]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={{ paddingTop: insets.top + 8, paddingBottom: 14, paddingHorizontal: 16 }}>

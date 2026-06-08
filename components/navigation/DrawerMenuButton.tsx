@@ -19,7 +19,7 @@ export function DrawerMenuButton({
   const navigation = useNavigation();
 
   const bg =
-    variant === 'onBackground' ? 'rgba(37,99,235,0.12)' : 'rgba(31,41,55,0.35)';
+    variant === 'onBackground' ? 'rgba(20,184,166,0.12)' : 'rgba(15,23,42,0.35)';
 
   return (
     <Pressable

@@ -8,19 +8,31 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HomeDashboard } from '@/components/home/HomeDashboard';
 import { ScreenTopNav } from '@/components/navigation/ScreenTopNav';
 import { PopularWords } from '@/components/home/PopularWords';
+import { WordOfTheDay } from '@/components/home/WordOfTheDay';
 import { Text } from '@/components/ui/Text';
 import { FadeInView } from '@/components/ui/FadeInView';
 import { useAppStats } from '@/context/AppStatsContext';
 import { useSearchHistory } from '@/context/SearchHistoryContext';
+import Colors from '@/constants/Colors';
 import { FONT } from '@/constants/fonts';
 import { getSearchValidationError } from '@/services/dictionaryApi';
-import { darkText, palette, shadows } from '@/constants/theme';
+import { brandGradient, darkText, palette, shadows } from '@/constants/theme';
+import { useColorScheme } from '@/components/useColorScheme';
+
+function getGreeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
+}
 
 export default function SearchScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const colorScheme = useColorScheme() ?? 'light';
+  const colors = Colors[colorScheme];
   const { refreshStats } = useAppStats();
-  const { refreshHistory } = useSearchHistory();
+  const { history, refreshHistory } = useSearchHistory();
   const [query, setQuery] = useState('');
   const [validationError, setValidationError] = useState('');
 
@@ -54,7 +66,7 @@ export default function SearchScreen() {
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}>
       <LinearGradient
-        colors={[palette.primary, palette.primaryDark]}
+        colors={[...brandGradient]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         className="px-5 pb-8 items-center"
@@ -92,6 +104,37 @@ export default function SearchScreen() {
       </LinearGradient>
 
       <View className="px-5 -mt-5">
+        <FadeInView delay={60}>
+          <View
+            style={{
+              marginBottom: 14,
+              padding: 16,
+              borderRadius: 16,
+              backgroundColor: colors.card,
+              borderWidth: 1,
+              borderColor: colors.border,
+              ...shadows.card,
+            }}>
+            <Text style={{ fontFamily: FONT.bold, fontSize: 18, color: colors.text }}>
+              {getGreeting()}! 👋
+            </Text>
+            <Text
+              style={{
+                fontFamily: FONT.regular,
+                fontSize: 15,
+                color: colors.textSecondary,
+                marginTop: 6,
+                lineHeight: 22,
+              }}>
+              {history.length > 0
+                ? 'Welcome back to Dictionary Explorer. Search a new word or pick one from your history.'
+                : 'Welcome to Dictionary Explorer. Type any English word below to see its meaning, examples, and pronunciation.'}
+            </Text>
+          </View>
+        </FadeInView>
+
+        <WordOfTheDay />
+
         <FadeInView>
           <View
             className="bg-white dark:bg-card-dark rounded-2xl p-5 border border-slate-100 dark:border-border-dark"

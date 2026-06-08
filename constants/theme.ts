@@ -2,12 +2,15 @@ import { Platform, StyleSheet } from 'react-native';
 
 import { FONT } from './fonts';
 
+/** Design system: 60% neutral · 30% surfaces · 10% brand accent */
 export const palette = {
-  primary: '#2563EB',
-  primaryDark: '#1D4ED8',
-  primaryLight: '#3B82F6',
-  accent: '#2563EB',
-  secondary: '#0EA5E9',
+  primary: '#14B8A6',
+  primaryDark: '#0D9488',
+  primaryLight: '#2DD4BF',
+  secondary: '#7C3AED',
+  secondaryDark: '#6D28D9',
+  accent: '#F59E0B',
+  accentLight: '#FBBF24',
   success: '#10B981',
   warning: '#F59E0B',
   error: '#EF4444',
@@ -19,21 +22,24 @@ export const palette = {
   gray700: '#334155',
   gray800: '#1E293B',
   gray900: '#111827',
+  slate950: '#0F172A',
   black: '#000000',
 };
 
+export const brandGradient = [palette.primary, palette.secondary] as const;
+
 export const darkText = {
-  heading: '#F3F4F6',
+  heading: '#F8FAFC',
   definition: '#E5E7EB',
   example: '#CBD5E1',
-  secondary: '#D1D5DB',
+  secondary: '#94A3B8',
 };
 
 export const darkSurface = {
-  background: '#111827',
-  card: '#1F2937',
-  border: '#374151',
-  input: '#374151',
+  background: '#0F172A',
+  card: '#111827',
+  border: '#1F2937',
+  input: '#1F2937',
 };
 
 export const fontSizes = {
@@ -86,12 +92,12 @@ export const shadows = {
     default: {},
   }),
   card: Platform.select({
-    ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 8 },
+    ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.12, shadowRadius: 8 },
     android: { elevation: 6 },
     default: {},
   }),
   lg: Platform.select({
-    ios: { shadowColor: '#2563EB', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.2, shadowRadius: 16 },
+    ios: { shadowColor: '#14B8A6', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 16 },
     android: { elevation: 8 },
     default: {},
   }),

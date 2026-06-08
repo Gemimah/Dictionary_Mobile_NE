@@ -5,7 +5,7 @@ import { Text } from '@/components/ui/Text';
 import { FadeInView } from '@/components/ui/FadeInView';
 import type { DictionaryEntry } from '@/types/dictionary';
 import { getAudioUrls } from '@/services/dictionaryApi';
-import { darkText, palette, typography } from '@/constants/theme';
+import { brandGradient, darkText, palette, typography } from '@/constants/theme';
 import { usePronunciationPlayer } from '@/hooks/usePronunciationPlayer';
 
 import { PronunciationCompactButton, PronunciationControlPanel } from './PronunciationButton';
@@ -23,7 +23,7 @@ export function WordHeader({ entry }: WordHeaderProps) {
   return (
     <FadeInView>
       <LinearGradient
-        colors={[palette.primary, palette.primaryDark]}
+        colors={[...brandGradient]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         className="px-5 pt-6 pb-8">

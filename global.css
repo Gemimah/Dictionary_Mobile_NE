@@ -7,34 +7,33 @@
 @theme {
   --font-sans: Inter_400Regular, system-ui, sans-serif;
 
-  /* Brand */
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-primary-light: #3b82f6;
-  --color-accent: #38bdf8;
-  --color-secondary: #0ea5e9;
+  /* Brand — teal · purple · amber */
+  --color-primary: #14b8a6;
+  --color-primary-dark: #0d9488;
+  --color-primary-light: #2dd4bf;
+  --color-secondary: #7c3aed;
+  --color-accent: #f59e0b;
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
 
-  /* Light mode */
+  /* Light mode — 60% neutral surfaces */
   --color-surface: #ffffff;
   --color-background: #f8fafc;
   --color-muted: #64748b;
   --color-border: #e2e8f0;
   --color-card: #ffffff;
-  --color-heading: #0f172a;
-  --color-definition: #1e293b;
+  --color-heading: #111827;
+  --color-definition: #1f2937;
 
-  /* Dark mode surfaces */
-  --color-background-dark: #111827;
-  --color-surface-dark: #1f2937;
-  --color-card-dark: #1f2937;
-  --color-example-dark: #cbd5e1;
-  --color-border-dark: #374151;
+  /* Dark mode */
+  --color-background-dark: #0f172a;
+  --color-surface-dark: #111827;
+  --color-card-dark: #111827;
+  --color-example-dark: #94a3b8;
+  --color-border-dark: #1f2937;
 
-  /* Dark mode text — softer than pure white */
-  --color-heading-dark: #f3f4f6;
+  --color-heading-dark: #e5e7eb;
   --color-definition-dark: #e5e7eb;
-  --color-muted-dark: #d1d5db;
+  --color-muted-dark: #94a3b8;
 }

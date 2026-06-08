@@ -9,10 +9,10 @@ const POS_CONFIG: Record<
   string,
   { dot: string; color: string; bg: string; icon: React.ComponentProps<typeof FontAwesome>['name'] }
 > = {
-  noun: { dot: '🟦', color: '#3B82F6', bg: 'rgba(59,130,246,0.15)', icon: 'cube' },
-  verb: { dot: '🟩', color: '#22C55E', bg: 'rgba(34,197,94,0.15)', icon: 'bolt' },
-  adjective: { dot: '🟪', color: '#A855F7', bg: 'rgba(168,85,247,0.15)', icon: 'paint-brush' },
-  adverb: { dot: '🟧', color: '#F97316', bg: 'rgba(249,115,22,0.15)', icon: 'flash' },
+  noun: { dot: '🟩', color: '#14B8A6', bg: 'rgba(20,184,166,0.15)', icon: 'cube' },
+  verb: { dot: '🟢', color: '#10B981', bg: 'rgba(16,185,129,0.15)', icon: 'bolt' },
+  adjective: { dot: '🟪', color: '#7C3AED', bg: 'rgba(124,58,237,0.15)', icon: 'paint-brush' },
+  adverb: { dot: '🟧', color: '#F59E0B', bg: 'rgba(245,158,11,0.15)', icon: 'flash' },
 };
 
 const DEFAULT = { dot: '⬜', color: '#94A3B8', bg: 'rgba(148,163,184,0.15)', icon: 'tag' as const };

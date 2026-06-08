@@ -1,13 +1,16 @@
+import { useRouter } from 'expo-router';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
 import { FadeInView } from '@/components/ui/FadeInView';
+import Colors from '@/constants/Colors';
 import type { DictionaryEntry } from '@/types/dictionary';
 import { darkSurface, darkText, meaningCardStyle, palette, typography } from '@/constants/theme';
 import { FONT } from '@/constants/fonts';
 import { useColorScheme } from '@/components/useColorScheme';
 
 import { PartOfSpeechBadge } from './PartOfSpeechBadge';
+import { SynonymChips } from './SynonymChips';
 import { WordHeader } from './WordHeader';
 
 interface WordDetailsViewProps {
@@ -33,8 +36,14 @@ function DefinitionNumber({ n }: { n: number }) {
 }
 
 export function WordDetailsView({ entries, onRefresh, refreshing = false }: WordDetailsViewProps) {
+  const router = useRouter();
   const colorScheme = useColorScheme() ?? 'light';
+  const colors = Colors[colorScheme];
   const isDark = colorScheme === 'dark';
+
+  const openSynonym = (word: string) => {
+    router.push({ pathname: '/word/[word]', params: { word } });
+  };
 
   if (!entries.length) {
     return (
@@ -89,26 +98,62 @@ export function WordDetailsView({ entries, onRefresh, refreshing = false }: Word
                       borderTopWidth: defIndex > 0 ? 1 : 0,
                       borderTopColor: isDark ? darkSurface.border : '#E2E8F0',
                     }}>
-                    <View className="flex-row gap-3">
+                    <View style={{ flexDirection: 'row', gap: 12 }}>
                       <DefinitionNumber n={defIndex + 1} />
-                      <Text
-                        className="flex-1"
-                        style={{
-                          ...typography.definition,
-                          color: isDark ? darkText.definition : '#1E293B',
-                        }}>
-                        {def.definition}
-                      </Text>
+                      <View style={{ flex: 1 }}>
+                        <Text
+                          style={{
+                            fontFamily: FONT.semibold,
+                            fontSize: 13,
+                            color: colors.textSecondary,
+                            marginBottom: 4,
+                          }}>
+                          Definition
+                        </Text>
+                        <Text
+                          style={{
+                            ...typography.definition,
+                            fontFamily: FONT.semibold,
+                            color: isDark ? darkText.definition : '#1E293B',
+                          }}>
+                          {def.definition}
+                        </Text>
+                      </View>
                     </View>
                     {def.example ? (
-                      <Text
-                        className="italic mt-3 ml-11"
-                        style={{
-                          ...typography.example,
-                          color: isDark ? darkText.example : '#64748B',
-                        }}>
-                        "{def.example}"
-                      </Text>
+                      <View style={{ marginTop: 12, marginLeft: 44 }}>
+                        <Text
+                          style={{
+                            fontFamily: FONT.semibold,
+                            fontSize: 13,
+                            color: colors.textSecondary,
+                            marginBottom: 4,
+                          }}>
+                          Example
+                        </Text>
+                        <Text
+                          style={{
+                            ...typography.example,
+                            fontStyle: 'italic',
+                            color: isDark ? darkText.example : '#64748B',
+                          }}>
+                          "{def.example}"
+                        </Text>
+                      </View>
+                    ) : null}
+                    {def.synonyms && def.synonyms.length > 0 ? (
+                      <View style={{ marginTop: 12, marginLeft: 44 }}>
+                        <Text
+                          style={{
+                            fontFamily: FONT.semibold,
+                            fontSize: 13,
+                            color: colors.textSecondary,
+                            marginBottom: 8,
+                          }}>
+                          Synonyms
+                        </Text>
+                        <SynonymChips synonyms={def.synonyms} onPressWord={openSynonym} />
+                      </View>
                     ) : null}
                   </View>
                 ))}
