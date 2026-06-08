@@ -1,8 +1,8 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { DrawerActions } from '@react-navigation/native';
 import { useNavigation } from 'expo-router';
 import { Pressable } from 'react-native';
 
+import { AppIcon } from '@/components/ui/AppIcon';
 import { palette } from '@/constants/theme';
 
 interface DrawerMenuButtonProps {
@@ -13,7 +13,7 @@ interface DrawerMenuButtonProps {
 
 export function DrawerMenuButton({
   color = palette.accent,
-  size = 20,
+  size = 22,
   variant = 'onPrimary',
 }: DrawerMenuButtonProps) {
   const navigation = useNavigation();
@@ -33,7 +33,7 @@ export function DrawerMenuButton({
         justifyContent: 'center',
         backgroundColor: bg,
       }}>
-      <FontAwesome name="bars" size={size} color={color} />
+      <AppIcon name="menu-outline" size={size} color={color} />
     </Pressable>
   );
 }

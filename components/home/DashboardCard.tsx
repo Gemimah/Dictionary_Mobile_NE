@@ -1,6 +1,6 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { View } from 'react-native';
 
+import { AppIcon, type AppIconName } from '@/components/ui/AppIcon';
 import { Text } from '@/components/ui/Text';
 import { FadeInView } from '@/components/ui/FadeInView';
 import Colors from '@/constants/Colors';
@@ -9,7 +9,7 @@ import { palette, shadows } from '@/constants/theme';
 import { useColorScheme } from '@/components/useColorScheme';
 
 interface DashboardCardProps {
-  icon: React.ComponentProps<typeof FontAwesome>['name'];
+  icon: AppIconName;
   label: string;
   value: number;
   delay?: number;
@@ -44,7 +44,7 @@ export function DashboardCard({ icon, label, value, delay = 0 }: DashboardCardPr
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-          <FontAwesome name={icon} size={18} color={palette.primary} />
+          <AppIcon name={icon} size={20} color={palette.primary} />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: FONT.bold, fontSize: 24, color: colors.text, lineHeight: 28 }}>

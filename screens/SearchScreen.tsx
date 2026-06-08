@@ -1,4 +1,3 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -9,6 +8,7 @@ import { HomeDashboard } from '@/components/home/HomeDashboard';
 import { ScreenTopNav } from '@/components/navigation/ScreenTopNav';
 import { PopularWords } from '@/components/home/PopularWords';
 import { WordOfTheDay } from '@/components/home/WordOfTheDay';
+import { AppIcon } from '@/components/ui/AppIcon';
 import { Text } from '@/components/ui/Text';
 import { FadeInView } from '@/components/ui/FadeInView';
 import { useAppStats } from '@/context/AppStatsContext';
@@ -81,7 +81,18 @@ export default function SearchScreen() {
           }}>
           <ScreenTopNav variant="onPrimary" iconColor={palette.accent} showHome={false} />
         </View>
-        <Text style={{ fontSize: 36, marginTop: 28 }}>📖</Text>
+        <View
+          style={{
+            marginTop: 28,
+            width: 64,
+            height: 64,
+            borderRadius: 20,
+            backgroundColor: 'rgba(15,23,42,0.25)',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+          <AppIcon name="book-outline" size={32} color={palette.accent} />
+        </View>
         <Text
           style={{
             fontFamily: FONT.extrabold,
@@ -142,7 +153,7 @@ export default function SearchScreen() {
             <View
               className="flex-row items-center bg-slate-50 dark:bg-background-dark rounded-2xl px-5 border border-slate-200 dark:border-border-dark"
               style={{ minHeight: 60 }}>
-              <FontAwesome name="search" size={20} color={palette.accent} />
+              <AppIcon name="search-outline" size={22} color={palette.accent} />
               <TextInput
                 className="flex-1 ml-3 text-slate-900 dark:text-definition-dark"
                 style={{ fontFamily: FONT.regular, fontSize: 18, minHeight: 60 }}
@@ -164,7 +175,7 @@ export default function SearchScreen() {
               onPress={handleSearch}
               className="mt-4 rounded-2xl items-center justify-center flex-row gap-2 active:opacity-90"
               style={{ backgroundColor: palette.primary, minHeight: 56 }}>
-              <FontAwesome name="search" size={18} color="#F3F4F6" />
+              <AppIcon name="search" size={20} color="#F3F4F6" />
               <Text style={{ fontFamily: FONT.bold, fontSize: 17, color: '#F3F4F6' }}>
                 Search
               </Text>

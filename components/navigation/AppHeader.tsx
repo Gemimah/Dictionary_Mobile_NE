@@ -1,9 +1,9 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AppIcon } from '@/components/ui/AppIcon';
 import { Text } from '@/components/ui/Text';
 import { brandGradient, darkText, palette } from '@/constants/theme';
 
@@ -42,7 +42,7 @@ export function AppHeader({
               className="w-10 h-10 rounded-full items-center justify-center"
               style={{ backgroundColor: 'rgba(31,41,55,0.35)' }}
               accessibilityLabel="Go back">
-              <FontAwesome name="arrow-left" size={18} color={palette.accent} />
+              <AppIcon name="arrow-back" size={20} color={palette.accent} />
             </Pressable>
           ) : showDrawer ? (
             <DrawerMenuButton />
@@ -53,7 +53,7 @@ export function AppHeader({
 
         <View className="flex-1 items-center px-2">
           <View className="flex-row items-center gap-2">
-            <FontAwesome name="book" size={18} color={palette.accent} />
+            <AppIcon name="book-outline" size={20} color={palette.accent} />
             <Text style={{ color: darkText.heading, fontSize: 18, fontWeight: '700' }} numberOfLines={1}>
               {title}
             </Text>

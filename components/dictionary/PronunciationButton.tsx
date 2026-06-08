@@ -1,5 +1,6 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
+
+import { AppIcon, type AppIconName } from '@/components/ui/AppIcon';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { Text } from '@/components/ui/Text';
@@ -19,7 +20,7 @@ function ControlButton({
 }: {
   onPress: () => void;
   disabled?: boolean;
-  icon: React.ComponentProps<typeof FontAwesome>['name'];
+  icon: AppIconName;
   label: string;
   variant?: 'default' | 'stop';
 }) {
@@ -41,7 +42,7 @@ function ControlButton({
         backgroundColor: bg,
         opacity: disabled ? 0.45 : 1,
       }}>
-      <FontAwesome name={icon} size={14} color="#FFFFFF" />
+      <AppIcon name={icon} size={14} color="#FFFFFF" />
       <Text style={{ fontFamily: FONT.semibold, fontSize: 14, color: '#FFFFFF' }}>{label}</Text>
     </Pressable>
   );
@@ -72,11 +73,11 @@ export function PronunciationCompactButton({ player }: { player: ReturnType<type
         {state === 'loading' ? (
           <ActivityIndicator size="small" color={palette.accent} />
         ) : state === 'playing' ? (
-          <FontAwesome name="pause" size={18} color={palette.accent} />
+          <AppIcon name="pause" size={20} color={palette.accent} />
         ) : state === 'paused' ? (
-          <FontAwesome name="play" size={18} color={palette.accent} />
+          <AppIcon name="play" size={20} color={palette.accent} />
         ) : (
-          <FontAwesome name="volume-up" size={20} color={palette.accent} />
+          <AppIcon name="volume-high-outline" size={22} color={palette.accent} />
         )}
       </Pressable>
     </Animated.View>
@@ -153,9 +154,9 @@ export function PronunciationControlPanel({ player }: { player: ReturnType<typeo
         ) : state === 'playing' ? (
           <SoundWave />
         ) : (
-          <FontAwesome
-            name={state === 'paused' ? 'pause-circle' : 'volume-up'}
-            size={18}
+          <AppIcon
+            name={state === 'paused' ? 'pause-circle-outline' : 'volume-high-outline'}
+            size={20}
             color={palette.accent}
           />
         )}

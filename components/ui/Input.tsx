@@ -6,8 +6,7 @@ import {
   View,
   Pressable,
 } from 'react-native';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-
+import { AppIcon, type AppIconName } from '@/components/ui/AppIcon';
 import { Text } from '@/components/ui/Text';
 import Colors from '@/constants/Colors';
 import { FONT } from '@/constants/fonts';
@@ -17,7 +16,7 @@ import { useColorScheme } from '@/components/useColorScheme';
 interface InputProps extends TextInputProps {
   label?: string;
   error?: string;
-  icon?: React.ComponentProps<typeof FontAwesome>['name'];
+  icon?: AppIconName;
   secureToggle?: boolean;
 }
 
@@ -50,7 +49,7 @@ export function Input({
           focused && styles.focused,
         ]}>
         {icon && (
-          <FontAwesome name={icon} size={16} color={colors.textSecondary} style={styles.icon} />
+          <AppIcon name={icon} size={18} color={colors.textSecondary} style={styles.icon} />
         )}
         <TextInput
           style={[styles.input, { color: colors.text, fontFamily: FONT.regular }, style]}
@@ -62,9 +61,9 @@ export function Input({
         />
         {secureToggle && (
           <Pressable onPress={() => setHidden(!hidden)} hitSlop={8}>
-            <FontAwesome
-              name={hidden ? 'eye-slash' : 'eye'}
-              size={16}
+            <AppIcon
+              name={hidden ? 'eye-off-outline' : 'eye-outline'}
+              size={18}
               color={colors.textSecondary}
             />
           </Pressable>

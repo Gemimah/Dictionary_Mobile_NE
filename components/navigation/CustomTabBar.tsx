@@ -1,17 +1,17 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AppIcon, type AppIconName } from '@/components/ui/AppIcon';
 import { Text } from '@/components/ui/Text';
 import Colors from '@/constants/Colors';
 import { FONT } from '@/constants/fonts';
 import { shadows } from '@/constants/theme';
 import { useColorScheme } from '@/components/useColorScheme';
 
-const TAB_ICONS: Record<string, React.ComponentProps<typeof FontAwesome>['name']> = {
-  index: 'home',
-  settings: 'cog',
+const TAB_ICONS: Record<string, { outline: AppIconName; filled: AppIconName }> = {
+  index: { outline: 'home-outline', filled: 'home' },
+  settings: { outline: 'settings-outline', filled: 'settings' },
 };
 
 export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
@@ -40,7 +40,8 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
         const label = options.title ?? route.name;
         const isFocused = state.index === index;
         const tint = isFocused ? colors.primary : colors.tabIconDefault;
-        const iconName = TAB_ICONS[route.name] ?? 'circle';
+        const icons = TAB_ICONS[route.name] ?? { outline: 'ellipse-outline', filled: 'ellipse' };
+        const iconName = isFocused ? icons.filled : icons.outline;
 
         const onPress = () => {
           const event = navigation.emit({
@@ -67,7 +68,7 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
               borderRadius: 20,
               backgroundColor: isFocused ? colors.primary + '14' : 'transparent',
             }}>
-            <FontAwesome name={iconName} size={22} color={tint} />
+            <AppIcon name={iconName} size={22} color={tint} />
             <Text
               style={{
                 fontFamily: isFocused ? FONT.semibold : FONT.medium,

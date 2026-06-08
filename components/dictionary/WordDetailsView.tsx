@@ -5,8 +5,13 @@ import { Text } from '@/components/ui/Text';
 import { FadeInView } from '@/components/ui/FadeInView';
 import Colors from '@/constants/Colors';
 import type { DictionaryEntry } from '@/types/dictionary';
-import { darkSurface, darkText, meaningCardStyle, palette, typography } from '@/constants/theme';
-import { FONT } from '@/constants/fonts';
+import {
+  cardContentPadding,
+  darkSurface,
+  meaningCardStyle,
+  palette,
+  typography,
+} from '@/constants/theme';
 import { useColorScheme } from '@/components/useColorScheme';
 
 import { PartOfSpeechBadge } from './PartOfSpeechBadge';
@@ -23,14 +28,16 @@ function DefinitionNumber({ n }: { n: number }) {
   return (
     <View
       style={{
-        width: 32,
-        height: 32,
-        borderRadius: 16,
+        width: 30,
+        height: 30,
+        borderRadius: 15,
         backgroundColor: palette.primary,
         alignItems: 'center',
         justifyContent: 'center',
       }}>
-      <Text style={{ fontFamily: FONT.bold, fontSize: 15, color: '#FFFFFF' }}>{n}</Text>
+      <Text style={{ ...typography.label, color: '#FFFFFF', letterSpacing: 0, textTransform: 'none' }}>
+        {n}
+      </Text>
     </View>
   );
 }
@@ -48,7 +55,7 @@ export function WordDetailsView({ entries, onRefresh, refreshing = false }: Word
   if (!entries.length) {
     return (
       <View className="flex-1 items-center justify-center p-8">
-        <Text className="text-base text-muted dark:text-muted-dark text-center">
+        <Text style={{ ...typography.body, color: colors.textSecondary, textAlign: 'center' }}>
           No results available.
         </Text>
       </View>
@@ -60,15 +67,15 @@ export function WordDetailsView({ entries, onRefresh, refreshing = false }: Word
   const cardStyle = isDark
     ? meaningCardStyle
     : {
-        backgroundColor: '#FFFFFF',
+        backgroundColor: colors.card,
         borderRadius: 20,
         borderWidth: 1,
-        borderColor: '#E2E8F0',
+        borderColor: colors.border,
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.2,
+        shadowOpacity: 0.08,
         shadowRadius: 8,
-        elevation: 6,
+        elevation: 4,
       };
 
   return (
@@ -86,7 +93,7 @@ export function WordDetailsView({ entries, onRefresh, refreshing = false }: Word
         <View className="px-5 py-5 pb-12 gap-4">
           {(entry.meanings ?? []).map((meaning, meaningIndex) => (
             <FadeInView key={`${meaning.partOfSpeech}-${meaningIndex}`} delay={meaningIndex * 80}>
-              <View style={{ ...cardStyle, padding: 20 }}>
+              <View style={{ ...cardStyle, padding: cardContentPadding }}>
                 <PartOfSpeechBadge partOfSpeech={meaning.partOfSpeech} />
 
                 {(meaning.definitions ?? []).map((def, defIndex) => (
@@ -96,57 +103,55 @@ export function WordDetailsView({ entries, onRefresh, refreshing = false }: Word
                       marginTop: defIndex > 0 ? 20 : 16,
                       paddingTop: defIndex > 0 ? 20 : 0,
                       borderTopWidth: defIndex > 0 ? 1 : 0,
-                      borderTopColor: isDark ? darkSurface.border : '#E2E8F0',
+                      borderTopColor: isDark ? darkSurface.border : colors.border,
                     }}>
-                    <View style={{ flexDirection: 'row', gap: 12 }}>
+                    <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
                       <DefinitionNumber n={defIndex + 1} />
                       <View style={{ flex: 1 }}>
                         <Text
                           style={{
-                            fontFamily: FONT.semibold,
-                            fontSize: 13,
+                            ...typography.label,
                             color: colors.textSecondary,
-                            marginBottom: 4,
+                            marginBottom: 6,
                           }}>
                           Definition
                         </Text>
                         <Text
                           style={{
                             ...typography.definition,
-                            fontFamily: FONT.semibold,
-                            color: isDark ? darkText.definition : '#1E293B',
+                            color: colors.textDefinition,
+                            textAlign: 'left',
                           }}>
                           {def.definition}
                         </Text>
                       </View>
                     </View>
                     {def.example ? (
-                      <View style={{ marginTop: 12, marginLeft: 44 }}>
+                      <View style={{ marginTop: 14, marginLeft: 42 }}>
                         <Text
                           style={{
-                            fontFamily: FONT.semibold,
-                            fontSize: 13,
+                            ...typography.label,
                             color: colors.textSecondary,
-                            marginBottom: 4,
+                            marginBottom: 6,
                           }}>
                           Example
                         </Text>
                         <Text
                           style={{
                             ...typography.example,
-                            fontStyle: 'italic',
-                            color: isDark ? darkText.example : '#64748B',
+                            color: colors.textExample,
+                            textAlign: 'left',
+                            opacity: isDark ? 0.9 : 0.85,
                           }}>
                           "{def.example}"
                         </Text>
                       </View>
                     ) : null}
                     {def.synonyms && def.synonyms.length > 0 ? (
-                      <View style={{ marginTop: 12, marginLeft: 44 }}>
+                      <View style={{ marginTop: 14, marginLeft: 42 }}>
                         <Text
                           style={{
-                            fontFamily: FONT.semibold,
-                            fontSize: 13,
+                            ...typography.label,
                             color: colors.textSecondary,
                             marginBottom: 8,
                           }}>

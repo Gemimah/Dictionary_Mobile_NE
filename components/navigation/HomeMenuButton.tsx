@@ -1,8 +1,8 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { DrawerActions } from '@react-navigation/native';
 import { Href, useNavigation, useRouter } from 'expo-router';
 import { Pressable } from 'react-native';
 
+import { AppIcon } from '@/components/ui/AppIcon';
 import { palette } from '@/constants/theme';
 
 interface HomeMenuButtonProps {
@@ -13,7 +13,7 @@ interface HomeMenuButtonProps {
 
 export function HomeMenuButton({
   color = palette.accent,
-  size = 18,
+  size = 20,
   variant = 'onPrimary',
 }: HomeMenuButtonProps) {
   const router = useRouter();
@@ -25,13 +25,11 @@ export function HomeMenuButton({
       routeNames.includes('index') && routeNames.includes('history');
 
     if (isInsideDrawer) {
-      // Only close drawer when this screen is inside the drawer navigator
       navigation.dispatch(DrawerActions.closeDrawer());
       navigation.navigate('index' as never);
       return;
     }
 
-    // Word detail and other stack screens — no drawer here, just go home
     router.replace('/(drawer)' as Href);
   };
 
@@ -50,7 +48,7 @@ export function HomeMenuButton({
         justifyContent: 'center',
         backgroundColor: bg,
       }}>
-      <FontAwesome name="home" size={size} color={color} />
+      <AppIcon name="home-outline" size={size} color={color} />
     </Pressable>
   );
 }

@@ -3,9 +3,9 @@ import { palette } from './theme';
 export default {
   light: {
     text: '#111827',
-    textDefinition: '#1F2937',
-    textExample: '#64748B',
-    textSecondary: '#64748B',
+    textDefinition: '#111827',
+    textExample: '#6B7280',
+    textSecondary: '#4B5563',
     background: '#F8FAFC',
     surface: '#FFFFFF',
     border: '#E2E8F0',
@@ -24,8 +24,8 @@ export default {
   dark: {
     text: '#E5E7EB',
     textDefinition: '#E5E7EB',
-    textExample: '#94A3B8',
-    textSecondary: '#94A3B8',
+    textExample: '#9CA3AF',
+    textSecondary: '#9CA3AF',
     background: '#0F172A',
     surface: '#111827',
     border: '#1F2937',

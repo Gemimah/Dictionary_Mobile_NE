@@ -28,14 +28,26 @@ export function WordHeader({ entry }: WordHeaderProps) {
         end={{ x: 1, y: 1 }}
         className="px-5 pt-6 pb-8">
         <View className="flex-row items-start gap-4 flex-wrap">
-          <Text style={{ ...typography.wordTitle, color: darkText.heading, flexShrink: 1 }}>
+          <Text
+            style={{
+              ...typography.wordTitle,
+              color: darkText.heading,
+              flexShrink: 1,
+              textAlign: 'left',
+            }}>
             {entry.word}
           </Text>
           {player.hasAudio ? <PronunciationCompactButton player={player} /> : null}
         </View>
 
         {phoneticText ? (
-          <Text style={{ ...typography.phonetics, color: darkText.definition, marginTop: 6 }}>
+          <Text
+            style={{
+              ...typography.phonetics,
+              color: darkText.definition,
+              marginTop: 8,
+              textAlign: 'left',
+            }}>
             {phoneticText}
           </Text>
         ) : null}

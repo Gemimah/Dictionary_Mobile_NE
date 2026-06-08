@@ -28,11 +28,18 @@ export const palette = {
 
 export const brandGradient = [palette.primary, palette.secondary] as const;
 
+export const lightText = {
+  primary: '#111827',
+  secondary: '#4B5563',
+  example: '#6B7280',
+};
+
 export const darkText = {
   heading: '#F8FAFC',
+  primary: '#E5E7EB',
   definition: '#E5E7EB',
-  example: '#CBD5E1',
-  secondary: '#94A3B8',
+  example: '#9CA3AF',
+  secondary: '#9CA3AF',
 };
 
 export const darkSurface = {
@@ -42,11 +49,15 @@ export const darkSurface = {
   input: '#1F2937',
 };
 
+/** Reading-first scale — Inter, fixed sizes (not ad-hoc) */
 export const fontSizes = {
-  wordTitle: 42,
-  phonetics: 20,
-  definition: 18,
-  example: 17,
+  wordTitle: 32,
+  phonetics: 18,
+  sectionTitle: 20,
+  body: 16,
+  example: 14,
+  label: 12,
+  small: 11,
 };
 
 export const spacing = {
@@ -67,18 +78,107 @@ export const borderRadius = {
 };
 
 export const typography = {
-  wordTitle: { fontFamily: FONT.extrabold, fontSize: 42, fontWeight: '800' as const, lineHeight: 48 },
-  phonetics: { fontFamily: FONT.medium, fontSize: 20, fontWeight: '500' as const, lineHeight: 28 },
-  definition: { fontFamily: FONT.regular, fontSize: 18, fontWeight: '400' as const, lineHeight: 28 },
-  example: { fontFamily: FONT.regular, fontSize: 17, fontWeight: '400' as const, lineHeight: 26 },
-  h1: { fontFamily: FONT.bold, fontSize: 32, fontWeight: '700' as const, lineHeight: 40 },
-  h2: { fontFamily: FONT.bold, fontSize: 24, fontWeight: '700' as const, lineHeight: 32 },
-  h3: { fontFamily: FONT.semibold, fontSize: 20, fontWeight: '600' as const, lineHeight: 28 },
-  body: { fontFamily: FONT.regular, fontSize: 16, fontWeight: '400' as const, lineHeight: 24 },
-  bodyBold: { fontFamily: FONT.semibold, fontSize: 16, fontWeight: '600' as const, lineHeight: 24 },
-  caption: { fontFamily: FONT.regular, fontSize: 14, fontWeight: '400' as const, lineHeight: 20 },
-  small: { fontFamily: FONT.regular, fontSize: 12, fontWeight: '400' as const, lineHeight: 16 },
+  /** Word header on detail screen — 32 bold, slight tracking */
+  wordTitle: {
+    fontFamily: FONT.bold,
+    fontSize: fontSizes.wordTitle,
+    fontWeight: '700' as const,
+    lineHeight: 40,
+    letterSpacing: 0.4,
+  },
+  phonetics: {
+    fontFamily: FONT.medium,
+    fontSize: fontSizes.phonetics,
+    fontWeight: '500' as const,
+    lineHeight: 26,
+    letterSpacing: 0.2,
+  },
+  /** Section titles — Meanings, Examples */
+  sectionTitle: {
+    fontFamily: FONT.semibold,
+    fontSize: fontSizes.sectionTitle,
+    fontWeight: '600' as const,
+    lineHeight: 28,
+    letterSpacing: 0.3,
+  },
+  /** Definition body — most important for readability */
+  definition: {
+    fontFamily: FONT.regular,
+    fontSize: fontSizes.body,
+    fontWeight: '400' as const,
+    lineHeight: 26,
+  },
+  example: {
+    fontFamily: FONT.regular,
+    fontSize: fontSizes.example,
+    fontWeight: '400' as const,
+    lineHeight: 22,
+    fontStyle: 'italic' as const,
+  },
+  /** Small caps-style labels — noun, Definition, Example */
+  label: {
+    fontFamily: FONT.semibold,
+    fontSize: fontSizes.label,
+    fontWeight: '600' as const,
+    lineHeight: 16,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase' as const,
+  },
+  h1: {
+    fontFamily: FONT.bold,
+    fontSize: 28,
+    fontWeight: '700' as const,
+    lineHeight: 36,
+    letterSpacing: 0.3,
+  },
+  h2: {
+    fontFamily: FONT.bold,
+    fontSize: 24,
+    fontWeight: '700' as const,
+    lineHeight: 32,
+    letterSpacing: 0.3,
+  },
+  h3: {
+    fontFamily: FONT.semibold,
+    fontSize: fontSizes.sectionTitle,
+    fontWeight: '600' as const,
+    lineHeight: 28,
+    letterSpacing: 0.3,
+  },
+  body: {
+    fontFamily: FONT.regular,
+    fontSize: fontSizes.body,
+    fontWeight: '400' as const,
+    lineHeight: 26,
+  },
+  bodyMedium: {
+    fontFamily: FONT.medium,
+    fontSize: fontSizes.body,
+    fontWeight: '500' as const,
+    lineHeight: 26,
+  },
+  bodyBold: {
+    fontFamily: FONT.semibold,
+    fontSize: fontSizes.body,
+    fontWeight: '600' as const,
+    lineHeight: 26,
+  },
+  caption: {
+    fontFamily: FONT.regular,
+    fontSize: fontSizes.example,
+    fontWeight: '400' as const,
+    lineHeight: 20,
+  },
+  small: {
+    fontFamily: FONT.regular,
+    fontSize: fontSizes.small,
+    fontWeight: '400' as const,
+    lineHeight: 16,
+  },
 };
+
+/** Inner padding for reading-heavy cards */
+export const cardContentPadding = spacing.md;
 
 export const shadows = {
   sm: Platform.select({

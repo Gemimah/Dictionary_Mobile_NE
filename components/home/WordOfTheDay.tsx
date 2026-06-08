@@ -1,7 +1,7 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useRouter } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
+import { AppIcon } from '@/components/ui/AppIcon';
 import { Text } from '@/components/ui/Text';
 import { FadeInView } from '@/components/ui/FadeInView';
 import Colors from '@/constants/Colors';
@@ -42,17 +42,17 @@ export function WordOfTheDay() {
                 width: 32,
                 height: 32,
                 borderRadius: 10,
-                backgroundColor: palette.primary + '18',
+                backgroundColor: palette.accent + '22',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
-              <FontAwesome name="star" size={14} color={palette.accent} />
+              <AppIcon name="star" size={16} color={palette.accent} />
             </View>
             <Text style={{ fontFamily: FONT.bold, fontSize: 14, color: palette.secondary }}>
               Word of the Day
             </Text>
           </View>
-          <FontAwesome name="chevron-right" size={12} color={colors.textSecondary} />
+          <AppIcon name="chevron-forward" size={14} color={colors.textSecondary} />
         </View>
 
         <Text

@@ -1,7 +1,7 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AppIcon } from '@/components/ui/AppIcon';
 import { ScreenTopNav } from '@/components/navigation/ScreenTopNav';
 import { Text } from '@/components/ui/Text';
 import { FadeInView } from '@/components/ui/FadeInView';
@@ -54,7 +54,11 @@ export default function SettingsScreen() {
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}>
-                  <FontAwesome name={isDark ? 'moon-o' : 'sun-o'} size={22} color={palette.primary} />
+                  <AppIcon
+                    name={isDark ? 'moon-outline' : 'sunny-outline'}
+                    size={24}
+                    color={palette.primary}
+                  />
                 </View>
                 <View className="flex-1">
                   <Text style={{ fontFamily: FONT.bold, fontSize: 17, color: colors.text }}>

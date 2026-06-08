@@ -1,8 +1,8 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useRouter } from 'expo-router';
 import { ActivityIndicator, Alert, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AppIcon } from '@/components/ui/AppIcon';
 import { ScreenTopNav } from '@/components/navigation/ScreenTopNav';
 import { Text } from '@/components/ui/Text';
 import { FadeInView } from '@/components/ui/FadeInView';
@@ -49,7 +49,7 @@ export default function HistoryScreen() {
                 borderColor: colors.border,
                 ...shadows.card,
               }}>
-              <FontAwesome name="clock-o" size={40} color={palette.accent} />
+              <AppIcon name="time-outline" size={44} color={palette.accent} />
               <Text
                 style={{
                   fontFamily: FONT.bold,
@@ -118,7 +118,7 @@ export default function HistoryScreen() {
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}>
-                  <FontAwesome name="book" size={18} color={palette.primary} />
+                  <AppIcon name="book-outline" size={20} color={palette.primary} />
                 </View>
                 <Text
                   style={{
@@ -130,7 +130,7 @@ export default function HistoryScreen() {
                   }}>
                   {word}
                 </Text>
-                <FontAwesome name="chevron-right" size={14} color={colors.textSecondary} />
+                <AppIcon name="chevron-forward" size={16} color={colors.textSecondary} />
               </Pressable>
             </FadeInView>
           ))}

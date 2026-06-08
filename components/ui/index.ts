@@ -1,3 +1,4 @@
+export { AppIcon, type AppIconName } from './AppIcon';
 export { Text } from './Text';
 export { Avatar } from './Avatar';
 export { Badge } from './Badge';

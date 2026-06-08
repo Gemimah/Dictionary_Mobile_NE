@@ -1,5 +1,6 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { AppIcon, type AppIconName } from '@/components/ui/AppIcon';
 
 import Colors from '@/constants/Colors';
 import { borderRadius, spacing, typography } from '@/constants/theme';
@@ -8,7 +9,7 @@ import { useColorScheme } from '@/components/useColorScheme';
 interface ListItemProps {
   title: string;
   subtitle?: string;
-  icon?: React.ComponentProps<typeof FontAwesome>['name'];
+  icon?: AppIconName;
   iconColor?: string;
   onPress?: () => void;
   rightElement?: React.ReactNode;
@@ -36,7 +37,7 @@ export function ListItem({
       ]}>
       {icon && (
         <View style={[styles.iconBox, { backgroundColor: (iconColor ?? colors.primary) + '18' }]}>
-          <FontAwesome name={icon} size={18} color={iconColor ?? colors.primary} />
+          <AppIcon name={icon} size={20} color={iconColor ?? colors.primary} />
         </View>
       )}
       <View style={styles.textBlock}>
@@ -46,7 +47,7 @@ export function ListItem({
         )}
       </View>
       {rightElement ?? (
-        onPress && <FontAwesome name="chevron-right" size={14} color={colors.textSecondary} />
+        onPress && <AppIcon name="chevron-forward" size={16} color={colors.textSecondary} />
       )}
     </Pressable>
   );

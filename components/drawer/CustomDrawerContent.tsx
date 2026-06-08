@@ -1,4 +1,3 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import {
   DrawerContentComponentProps,
   DrawerContentScrollView,
@@ -7,6 +6,7 @@ import { useRouter } from 'expo-router';
 import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AppIcon, type AppIconName } from '@/components/ui/AppIcon';
 import { Text } from '@/components/ui/Text';
 import { useSearchHistory } from '@/context/SearchHistoryContext';
 import Colors from '@/constants/Colors';
@@ -16,10 +16,15 @@ import { useColorScheme } from '@/components/useColorScheme';
 
 type DrawerRoute = 'index' | 'history' | 'settings';
 
-const NAV_ITEMS: { route: DrawerRoute; label: string; icon: React.ComponentProps<typeof FontAwesome>['name'] }[] = [
-  { route: 'index', label: 'Home', icon: 'home' },
-  { route: 'history', label: 'History', icon: 'clock-o' },
-  { route: 'settings', label: 'Settings', icon: 'cog' },
+const NAV_ITEMS: {
+  route: DrawerRoute;
+  label: string;
+  icon: AppIconName;
+  iconActive: AppIconName;
+}[] = [
+  { route: 'index', label: 'Home', icon: 'home-outline', iconActive: 'home' },
+  { route: 'history', label: 'History', icon: 'time-outline', iconActive: 'time' },
+  { route: 'settings', label: 'Settings', icon: 'settings-outline', iconActive: 'settings' },
 ];
 
 export function CustomDrawerContent(props: DrawerContentComponentProps) {
@@ -62,7 +67,7 @@ export function CustomDrawerContent(props: DrawerContentComponentProps) {
               alignItems: 'center',
               justifyContent: 'center',
             }}>
-            <FontAwesome name="book" size={20} color={palette.primary} />
+            <AppIcon name="book-outline" size={22} color={palette.primary} />
           </View>
           <View>
             <Text style={{ fontFamily: FONT.bold, fontSize: 18, color: colors.text }}>
@@ -93,9 +98,9 @@ export function CustomDrawerContent(props: DrawerContentComponentProps) {
                 borderWidth: isActive ? 1 : 0,
                 borderColor: isActive ? palette.primary + '44' : 'transparent',
               }}>
-              <FontAwesome
-                name={item.icon}
-                size={18}
+              <AppIcon
+                name={isActive ? item.iconActive : item.icon}
+                size={20}
                 color={isActive ? palette.primary : colors.textSecondary}
               />
               <Text
@@ -130,7 +135,7 @@ export function CustomDrawerContent(props: DrawerContentComponentProps) {
           paddingBottom: 12,
         }}>
         <View className="flex-row items-center gap-2">
-          <FontAwesome name="clock-o" size={16} color={palette.primary} />
+          <AppIcon name="time-outline" size={18} color={palette.primary} />
           <Text style={{ fontFamily: FONT.bold, fontSize: 15, color: colors.text }}>
             Recent Searches
           </Text>
@@ -173,7 +178,7 @@ export function CustomDrawerContent(props: DrawerContentComponentProps) {
                 marginBottom: 4,
                 borderRadius: 12,
               }}>
-              <FontAwesome name="search" size={14} color={colors.textSecondary} />
+              <AppIcon name="search-outline" size={16} color={colors.textSecondary} />
               <Text
                 style={{
                   flex: 1,
@@ -184,7 +189,7 @@ export function CustomDrawerContent(props: DrawerContentComponentProps) {
                 }}>
                 {word}
               </Text>
-              <FontAwesome name="chevron-right" size={12} color={colors.textSecondary} />
+              <AppIcon name="chevron-forward" size={14} color={colors.textSecondary} />
             </Pressable>
           ))}
           {history.length > 12 ? (

@@ -1,6 +1,6 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
+import { AppIcon } from '@/components/ui/AppIcon';
 import Colors from '@/constants/Colors';
 import { borderRadius, spacing, typography } from '@/constants/theme';
 import { useColorScheme } from '@/components/useColorScheme';
@@ -17,7 +17,7 @@ export function SearchBar({ value, onChangeText, placeholder = 'Search...' }: Se
 
   return (
     <View style={[styles.container, { backgroundColor: colors.inputBg, borderColor: colors.border }]}>
-      <FontAwesome name="search" size={16} color={colors.textSecondary} />
+      <AppIcon name="search-outline" size={18} color={colors.textSecondary} />
       <TextInput
         style={[styles.input, { color: colors.text }]}
         value={value}
@@ -26,12 +26,9 @@ export function SearchBar({ value, onChangeText, placeholder = 'Search...' }: Se
         placeholderTextColor={colors.textSecondary}
       />
       {value.length > 0 && (
-        <FontAwesome
-          name="times-circle"
-          size={16}
-          color={colors.textSecondary}
-          onPress={() => onChangeText('')}
-        />
+        <Pressable onPress={() => onChangeText('')} hitSlop={8} accessibilityLabel="Clear search">
+          <AppIcon name="close-circle" size={18} color={colors.textSecondary} />
+        </Pressable>
       )}
     </View>
   );

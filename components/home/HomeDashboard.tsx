@@ -30,8 +30,8 @@ export function HomeDashboard() {
       </FadeInView>
 
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <DashboardCard icon="search" label="Searches" value={totalSearches} delay={120} />
-        <DashboardCard icon="book" label="History" value={history.length} delay={180} />
+        <DashboardCard icon="search-outline" label="Searches" value={totalSearches} delay={120} />
+        <DashboardCard icon="book-outline" label="History" value={history.length} delay={180} />
       </View>
     </View>
   );

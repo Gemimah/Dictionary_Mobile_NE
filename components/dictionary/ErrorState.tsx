@@ -1,6 +1,6 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { View } from 'react-native';
 
+import { AppIcon, type AppIconName } from '@/components/ui/AppIcon';
 import { Button } from '@/components/ui';
 import { Text } from '@/components/ui/Text';
 import { FadeInView } from '@/components/ui/FadeInView';
@@ -12,7 +12,7 @@ import { useColorScheme } from '@/components/useColorScheme';
 interface ErrorStateProps {
   title: string;
   message: string;
-  icon?: React.ComponentProps<typeof FontAwesome>['name'];
+  icon?: AppIconName;
   onRetry?: () => void;
   actionLabel?: string;
   variant?: 'not_found' | 'network' | 'invalid' | 'generic';
@@ -29,15 +29,15 @@ export function ErrorState({
   const colorScheme = useColorScheme() ?? 'light';
   const colors = Colors[colorScheme];
 
-  const iconName =
+  const iconName: AppIconName =
     icon ??
     (variant === 'not_found'
-      ? 'book'
+      ? 'book-outline'
       : variant === 'network'
-        ? 'wifi'
+        ? 'cloud-offline-outline'
         : variant === 'invalid'
-          ? 'exclamation-triangle'
-          : 'exclamation-circle');
+          ? 'warning-outline'
+          : 'alert-circle-outline');
   const iconColor = variant === 'network' ? palette.warning : palette.error;
   const iconBg =
     variant === 'network'
@@ -80,7 +80,7 @@ export function ErrorState({
               marginBottom: 20,
               backgroundColor: iconBg,
             }}>
-            <FontAwesome name={iconName} size={36} color={iconColor} />
+            <AppIcon name={iconName} size={36} color={iconColor} />
           </View>
 
           <Text
