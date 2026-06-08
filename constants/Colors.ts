@@ -1,19 +1,46 @@
-const tintColorLight = '#2f95dc';
-const tintColorDark = '#fff';
+import { palette } from './theme';
 
 export default {
   light: {
-    text: '#000',
-    background: '#fff',
-    tint: tintColorLight,
-    tabIconDefault: '#ccc',
-    tabIconSelected: tintColorLight,
+    text: '#111827',
+    textDefinition: '#1F2937',
+    textExample: '#64748B',
+    textSecondary: '#64748B',
+    background: '#F8FAFC',
+    surface: '#FFFFFF',
+    border: '#E2E8F0',
+    tint: palette.primary,
+    tabIconDefault: '#94A3B8',
+    tabIconSelected: palette.primary,
+    primary: palette.primary,
+    accent: palette.primary,
+    secondary: palette.secondary,
+    success: palette.success,
+    warning: palette.warning,
+    error: palette.error,
+    card: '#FFFFFF',
+    inputBg: '#F1F5F9',
   },
   dark: {
-    text: '#fff',
-    background: '#000',
-    tint: tintColorDark,
-    tabIconDefault: '#ccc',
-    tabIconSelected: tintColorDark,
+    text: '#F3F4F6',
+    textDefinition: '#E5E7EB',
+    textExample: '#CBD5E1',
+    textSecondary: '#D1D5DB',
+    background: '#111827',
+    surface: '#1F2937',
+    border: '#374151',
+    tint: palette.primary,
+    tabIconDefault: '#9CA3AF',
+    tabIconSelected: palette.primary,
+    primary: palette.primary,
+    accent: palette.primary,
+    secondary: palette.secondary,
+    success: palette.success,
+    warning: palette.warning,
+    error: palette.error,
+    card: '#1F2937',
+    inputBg: '#374151',
   },
 };
+
+export type ThemeColors = typeof import('./Colors').default.light;
